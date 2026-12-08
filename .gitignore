@@ -1,0 +1,18 @@
+# data must never be committed
+*.csv
+*.parquet
+*.xlsx
+*.geojson
+*.npy
+*.npz
+*.pt
+!sample_outputs/*.csv
+data/
+results/
+src/build/
+preprocessing/ASUSE_DATA_2023_24_CSV/
+preprocessing/gnn_outputs/
+preprocessing/pincode_outputs/
+__pycache__/
+.ipynb_checkpoints/
+*.log

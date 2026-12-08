@@ -1,0 +1,15 @@
+numpy==2.4.6
+pandas==3.1.0
+scipy==1.17.1
+pyarrow==26.0.0
+scikit-learn==1.9.1
+xgboost==3.2.0
+torch==2.15.0
+torch-geometric==2.8.1
+lightgbm==4.7.0
+optuna==5.0.0
+matplotlib==3.11.2
+rapidfuzz==3.14.6
+shapely==2.1.2
+openpyxl==3.1.5
+jupyter
