@@ -3,7 +3,7 @@
 Do official enterprise-survey data about a borrower's place (India's ASUSE 2023-24) and a graph neural network (GNN)
 over places improve loan default prediction beyond a tuned credit-bureau model?
 
-M.Tech. project, Department of Data Science and AI, IIT Madras. Rishika Samyam (CE22B101).
+Dual Degree project, Department of Data Science and AI, IIT Madras. Rishika Samyam (CE22B101).
 Advisor: Dr. Nandan Sudarsanam.
 
 ## Results
