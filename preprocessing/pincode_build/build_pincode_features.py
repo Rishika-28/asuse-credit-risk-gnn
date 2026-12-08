@@ -443,14 +443,16 @@ print(f"\nStep B: {len(b):,} blended slots | nearest donor km median {b.blend_ne
       f"hard bounds failed {int((~b.blend_hardbound_ok.astype(bool)).sum())} | trust median {b.blend_trust.median():.2f}")
 print("fallback level used:", b.fallback_level.value_counts().to_dict())
 
-lab = pd.read_csv(os.path.join(BASE, "iitm_engagement_labelled_dataset.csv"), usecols=["pincode", "tarvar"])
-lp = lab.groupby("pincode").size()
-have = lp.index.isin(pin.index)
-print(f"\n=== labelled dataset coverage ===\npincodes {have.sum():,}/{len(lp):,} ({have.mean():.1%}) | "
-      f"loans {lp[have].sum():,}/{lp.sum():,} ({lp[have].sum() / lp.sum():.1%})")
-lj = pin.reindex(lp.index[have])
-print(f"of covered loans: fully direct {(lp[have][lj.direct_share.to_numpy() > 0.999]).sum() / lp[have].sum():.1%}, "
-      f"urban-office share (loan-weighted) {np.average(lj.urban_office_share, weights=lp[have]):.2f}")
-pd.Series(lp.index[~have]).rename("pincode").to_csv(os.path.join(OUT, "labelled_pincodes_not_in_directory.csv"),
-                                                    index=False)
+# coverage report only; skipped when the private loan file is not there
+if os.path.exists(os.path.join(BASE, "iitm_engagement_labelled_dataset.csv")):
+    lab = pd.read_csv(os.path.join(BASE, "iitm_engagement_labelled_dataset.csv"), usecols=["pincode", "tarvar"])
+    lp = lab.groupby("pincode").size()
+    have = lp.index.isin(pin.index)
+    print(f"\n=== labelled dataset coverage ===\npincodes {have.sum():,}/{len(lp):,} ({have.mean():.1%}) | "
+          f"loans {lp[have].sum():,}/{lp.sum():,} ({lp[have].sum() / lp.sum():.1%})")
+    lj = pin.reindex(lp.index[have])
+    print(f"of covered loans: fully direct {(lp[have][lj.direct_share.to_numpy() > 0.999]).sum() / lp[have].sum():.1%}, "
+          f"urban-office share (loan-weighted) {np.average(lj.urban_office_share, weights=lp[have]):.2f}")
+    pd.Series(lp.index[~have]).rename("pincode").to_csv(os.path.join(OUT, "labelled_pincodes_not_in_directory.csv"),
+                                                        index=False)
 print("wrote", sorted(os.listdir(OUT)))

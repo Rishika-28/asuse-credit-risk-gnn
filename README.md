@@ -40,6 +40,8 @@ The location effect on its own is not a significant addition to the GNN logit.
 | `preprocessing/asuse_domain_embeddings.ipynb` | Domain embeddings from ASUSE alone (no credit labels) |
 | `preprocessing/build_district_crosswalk.py` | District shapes, names and adjacency |
 | `preprocessing/pincode_build/build_pincode_features.py` | District to pincode mapping |
+| `preprocessing/pincode_build/validate_blending.py`, `audit_district_match.py` | Checks of the neighbour blending and the district name matching |
+| `src/convert_to_parquet.py` | Loan CSV to Parquet |
 | `src/tune.py`, `src/gbdt_check.py` | Hyperparameter search; Optuna and LightGBM check |
 | `src/robust_cv.py` | Bureau, coordinate-control and ASUSE models |
 | `src/gnn2.py`, `src/gnn_oof2.py` | GNN, and its nested cross-fitted outputs |
@@ -55,7 +57,7 @@ The location effect on its own is not a significant addition to the GNN logit.
 | ASUSE 2023-24 unit-level CSVs and layout file | MoSPI microdata portal | `preprocessing/ASUSE_DATA_2023_24_CSV/`, `preprocessing/` |
 | India Post office directory | data.gov.in | `preprocessing/5c2f62fe-5afa-4119-a499-fec9d604d5bd.csv` |
 | `geoBoundaries-IND-ADM2.geojson` | geoBoundaries | `preprocessing/` |
-| Loan-level bureau data | Private; cannot be shared | `src/data/final_iitm.parquet` |
+| Loan-level bureau data | Private; cannot be shared | `src/data/final_iitm_engagement_labelled_dataset.csv` |
 
 The loan file needs the columns `pincode`, `tarvar` (1 = default), `applied_loan_id_hash` and numeric bureau features.
 
@@ -70,6 +72,8 @@ jupyter nbconvert --to notebook --execute --inplace asuse_level2_features.ipynb
 python build_district_crosswalk.py
 jupyter nbconvert --to notebook --execute --inplace asuse_domain_embeddings.ipynb
 python pincode_build/build_pincode_features.py
+python pincode_build/audit_district_match.py   # check
+python pincode_build/validate_blending.py      # check
 
 # 2. place the inputs where the model scripts read them
 cd ../src
@@ -81,6 +85,7 @@ cp ../preprocessing/gnn_outputs/district_crosswalk.csv build/gnn_outputs/
 cp ../preprocessing/asuse_domain_diagnostics_level2.csv ../preprocessing/geoBoundaries-IND-ADM2.geojson build/
 
 # 3. models
+python convert_to_parquet.py
 python tune.py
 SCHEMES=G SAVE_PRED=1 ONLY_ARMS="tA_bureau,tC_bureau+latlon,tB_bureau+asuse" python robust_cv.py
 python gnn2.py
